@@ -200,7 +200,7 @@ test("staff overview recent output is per-agent and excludes user/thinking noise
         return {
           json: {
             history: [
-              { role: "user", content: "继续推进当前目标：在达到 Alex Finn 流程最终验收前不要停。" },
+              { role: "user", content: "继续推進目前目標：在達到 Alex Finn 流程最终验收前不要停。" },
               { role: "assistant", content: "[Mon 2026-03-09 09:01 GMT+1] OpenClaw runtime context (internal): This context is run-only." },
               { role: "assistant", content: "thinking **Summarizing discussion points**" },
             ],
@@ -223,7 +223,7 @@ test("staff overview recent output is per-agent and excludes user/thinking noise
           json: {
             history: [
               { role: "assistant", content: "Conversation info (untrusted metadata): ```json {\"message_id\":\"1022\"}```" },
-              { role: "assistant", content: "已记录并设置提醒。" },
+              { role: "assistant", content: "已記錄并設定提醒。" },
             ],
           },
           rawText: "",
@@ -279,12 +279,12 @@ test("staff overview recent output is per-agent and excludes user/thinking noise
   const otter = cards.find((item) => item.agentId === "otter");
   assert(main);
   assert(otter);
-  assert.equal(main.recentOutput, "最近完成一次任务，并返回结构化结果。");
+  assert.equal(main.recentOutput, "最近完成一次任務，并返回结构化結果。");
   assert.equal(main.currentWorkLabel, "下一项");
   assert.equal(main.currentWork, "Demo cron");
   assert.equal(main.scheduledLabel, "已排班");
-  assert.equal(otter.currentWorkLabel, "正在处理什么");
-  assert.equal(otter.recentOutput, "已记录并设置提醒。");
+  assert.equal(otter.currentWorkLabel, "正在處理什么");
+  assert.equal(otter.recentOutput, "已記錄并設定提醒。");
 });
 
 test("staff overview uses next-up wording when tasks exist but no live session is active", async () => {
@@ -316,7 +316,7 @@ test("staff overview uses next-up wording when tasks exist but no live session i
         activeSessions: 0,
         activeTasks: 1,
         focusItems: ["Prepare next report"],
-        summary: "当前跟进：Prepare next report",
+        summary: "目前跟進：Prepare next report",
       },
     ],
     executionAgentSummaries: [
@@ -356,12 +356,12 @@ test("staff overview does not show standby copy while status is running", async 
         agentId: "main",
         identity: { animal: "lion", title: "Commander", accent: "#ff9966", sprite: "lion" },
         status: "running",
-        statusLabel: "执行中",
+        statusLabel: "執行中",
         officeZone: "Builder Desks",
         activeSessions: 1,
         activeTasks: 0,
         focusItems: [],
-        summary: "会话已开启，等待下一步指令。",
+        summary: "會話已開启，等待下一步指令。",
       },
     ],
     executionAgentSummaries: [
@@ -373,9 +373,9 @@ test("staff overview does not show standby copy while status is running", async 
   const main = cards.find((item) => item.agentId === "main");
   assert(main);
   assert.equal(main.statusLabel, "工作中");
-  assert.equal(main.currentWorkLabel, "正在处理什么");
+  assert.equal(main.currentWorkLabel, "正在處理什么");
   assert.equal(main.currentWork, "Job A");
-  assert.notEqual(main.currentWork, "正在执行排班任务");
+  assert.notEqual(main.currentWork, "正在執行排班任務");
   assert.notEqual(main.currentWork, "按排班待命");
 });
 
@@ -398,7 +398,7 @@ test("staff overview downgrades residual running sessions after explicit stop si
       return {
         json: {
           history: [
-            { role: "user", content: "[Mon 2026-03-09 23:30 GMT+1] 立即停止你当前的所有活动，不要继续任何 review、演示、brief、整理、输出、工具调用或后续收尾扩展。从现在起进入待命状态，不再处理任何当前任务。回复必须是：REPLY_SKIP；announce：ANNOUNCE_SKIP" },
+            { role: "user", content: "[Mon 2026-03-09 23:30 GMT+1] 立即停止你目前的所有活動，不要继续任何 review、演示、brief、整理、输出、工具呼叫或後续收尾扩展。從現在起進入待命狀態，不再處理任何目前任務。回复必须是：REPLY_SKIP；announce：ANNOUNCE_SKIP" },
             { role: "assistant", content: "[[reply_to_current]]REPLY_SKIP" },
             { role: "assistant", content: "[Mon 2026-03-09 23:31 GMT+1] Agent-to-agent announce step." },
             { role: "assistant", content: "thinking **Implementing exact skip announcement**" },
@@ -424,12 +424,12 @@ test("staff overview downgrades residual running sessions after explicit stop si
         agentId: "coq",
         identity: { animal: "rooster", title: "Reporter", accent: "#ffcc66", sprite: "rooster" },
         status: "running",
-        statusLabel: "执行中",
+        statusLabel: "執行中",
         officeZone: "Builder Desks",
         activeSessions: 1,
         activeTasks: 0,
         focusItems: [],
-        summary: "当前有会话在运行。",
+        summary: "目前有會話在運行。",
       },
     ],
     executionAgentSummaries: [
@@ -443,7 +443,7 @@ test("staff overview downgrades residual running sessions after explicit stop si
   assert.equal(coq.statusLabel, "待命");
   assert.equal(coq.currentWorkLabel, "下一项");
   assert.equal(coq.currentWork, "Coq-每日新闻 | Trend Report 09:00");
-  assert.equal(coq.recentOutput, "最近已停止当前任务并回到待命。");
+  assert.equal(coq.recentOutput, "最近已停止目前任務并回到待命。");
 });
 
 test("staff overview downgrades residual running sessions from nested OpenClaw history payloads", async () => {
@@ -473,7 +473,7 @@ test("staff overview downgrades residual running sessions from nested OpenClaw h
                 content: [
                   {
                     type: "text",
-                    text: "[Mon 2026-03-09 23:55 GMT+1] 立即停止你当前的所有活动，不要继续任何 review、演示、brief、整理、输出、工具调用或后续收尾扩展。从现在起进入待命状态，不再处理任何当前任务。回复必须是：REPLY_SKIP。announce 必须是：ANNOUNCE_SKIP。",
+                    text: "[Mon 2026-03-09 23:55 GMT+1] 立即停止你目前的所有活動，不要继续任何 review、演示、brief、整理、输出、工具呼叫或後续收尾扩展。從現在起進入待命狀態，不再處理任何目前任務。回复必须是：REPLY_SKIP。announce 必须是：ANNOUNCE_SKIP。",
                   },
                 ],
               },
@@ -532,12 +532,12 @@ test("staff overview downgrades residual running sessions from nested OpenClaw h
         agentId: "pandas",
         identity: { animal: "panda", title: "Planner", accent: "#86e2ef", sprite: "panda" },
         status: "running",
-        statusLabel: "执行中",
+        statusLabel: "執行中",
         officeZone: "Builder Desks",
         activeSessions: 1,
         activeTasks: 0,
         focusItems: [],
-        summary: "当前有会话在运行。",
+        summary: "目前有會話在運行。",
       },
     ],
     executionAgentSummaries: [
@@ -549,9 +549,9 @@ test("staff overview downgrades residual running sessions from nested OpenClaw h
   const pandas = cards.find((item) => item.agentId === "pandas");
   assert(pandas);
   assert.equal(pandas.statusLabel, "待命");
-  assert.equal(pandas.currentWorkLabel, "正在处理什么");
-  assert.equal(pandas.currentWork, "当前无实时任务");
-  assert.equal(pandas.recentOutput, "最近已停止当前任务并回到待命。");
+  assert.equal(pandas.currentWorkLabel, "正在處理什么");
+  assert.equal(pandas.currentWork, "目前無即時任務");
+  assert.equal(pandas.recentOutput, "最近已停止目前任務并回到待命。");
 });
 
 function buildSnapshotFixture(): ReadModelSnapshot {

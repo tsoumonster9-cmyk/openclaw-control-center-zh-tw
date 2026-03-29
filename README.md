@@ -6,7 +6,7 @@
 
 Turn OpenClaw from a black box into a local control center you can see, trust, and control.
 
-Language: **English** | [中文](README.zh-CN.md)
+Language: **English** | [中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 ## Why this exists
 - One local place to see whether OpenClaw is healthy, busy, blocked, or drifting.

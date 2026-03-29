@@ -65,19 +65,19 @@ interface PhraseGroup {
 }
 
 const REQUIRED_ZH_GROUPS: PhraseGroup[] = [
-  { id: "title", options: ["全局可视", "全局总览"] },
+  { id: "title", options: ["全局可视", "全域總覽"] },
   {
     id: "summary",
     options: [
-      "一眼看全局：定时任务、任务心跳、当前任务和工具调用。",
-      "一眼看全局：定时任务、任务心跳、当前任务、工具调用。",
-      "一眼看四件事：定时任务、任务心跳、当前任务、工具调用。",
+      "一眼看全局：排程任務、任務心跳、目前任務和工具呼叫。",
+      "一眼看全局：排程任務、任務心跳、目前任務、工具呼叫。",
+      "一眼看四件事：排程任務、任務心跳、目前任務、工具呼叫。",
     ],
   },
-  { id: "schedule", options: ["定时任务："] },
-  { id: "heartbeat", options: ["任务心跳：", "心跳检查："] },
-  { id: "currentTasks", options: ["当前任务：", "进行中任务："] },
-  { id: "toolCalls", options: ["工具调用："] },
+  { id: "schedule", options: ["排程任務："] },
+  { id: "heartbeat", options: ["任務心跳：", "心跳检查："] },
+  { id: "currentTasks", options: ["目前任務：", "進行中任務："] },
+  { id: "toolCalls", options: ["工具呼叫："] },
 ];
 
 const REQUIRED_EN_GROUPS: PhraseGroup[] = [
@@ -133,12 +133,12 @@ const GLOBAL_VISIBILITY_RENDER_GROUPS: PhraseGroup[] = [
 
 const NON_TECH_JARGON = ["telemetry", "instrumentation", "payload", "schema", "protocol", "SDK"];
 const MIXED_ZH_PHRASES = [
-  "Cron 正在运行。",
-  "还没有设置 Cron。",
-  "保持 Cron 开启。",
-  "定时任务（cron）",
-  "定时检查（cron）",
-  "定时安排（cron）",
+  "Cron 正在運行。",
+  "還没有設置 Cron。",
+  "保持 Cron 開启。",
+  "排程任務（cron）",
+  "定時检查（cron）",
+  "定時安排（cron）",
 ];
 const APPLE_NATIVE_UI_RENDER_TOKENS = [
   "data-apple-window-controls=\"true\"",
@@ -537,7 +537,7 @@ function toProductChecks(
     passed: declaredAppleNativeUI && sourceAudit.appleNativeUI,
     detail:
       `声明=${declaredAppleNativeUI ? "通过" : "未通过"}；` +
-      `客观检查=${sourceAudit.appleNativeUI ? "通过" : "未通过"}（${sourceAudit.details.appleNativeUI}）`,
+      `客觀检查=${sourceAudit.appleNativeUI ? "通过" : "未通过"}（${sourceAudit.details.appleNativeUI}）`,
   });
 
   const declaredRealSubscriptionConnected = declared?.realSubscriptionConnected === true;
@@ -546,7 +546,7 @@ function toProductChecks(
     passed: declaredRealSubscriptionConnected && subscriptionAudit.connected,
     detail:
       `声明=${declaredRealSubscriptionConnected ? "通过" : "未通过"}；` +
-      `客观检查=${subscriptionAudit.connected ? "通过" : "未通过"}（${subscriptionAudit.detail}）`,
+      `客觀检查=${subscriptionAudit.connected ? "通过" : "未通过"}（${subscriptionAudit.detail}）`,
   });
 
   const tiApproved = declared?.tiApproval === true;
@@ -558,7 +558,7 @@ function toProductChecks(
         ? "Ti 人工验收：通过（严格模式）"
         : "Ti 人工验收：未通过（严格模式）"
       : tiApproved
-        ? "Ti 人工验收：已记录（非阻塞）"
+        ? "Ti 人工验收：已記錄（非阻塞）"
         : "Ti 人工验收：待补充（非阻塞）",
   });
 

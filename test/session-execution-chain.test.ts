@@ -215,7 +215,7 @@ test("nested message envelope preserves user and assistant roles", async () => {
                   content: [
                     {
                       type: "text",
-                      text: "[Mon 2026-03-09 23:55 GMT+1] 立即停止你当前的所有活动，不要继续任何 review、演示、brief、整理、输出、工具调用或后续收尾扩展。从现在起进入待命状态，不再处理任何当前任务。回复必须是：REPLY_SKIP。announce 必须是：ANNOUNCE_SKIP。",
+                      text: "[Mon 2026-03-09 23:55 GMT+1] 立即停止你目前的所有活動，不要继续任何 review、演示、brief、整理、输出、工具呼叫或後续收尾扩展。從現在起進入待命狀態，不再處理任何目前任務。回复必须是：REPLY_SKIP。announce 必须是：ANNOUNCE_SKIP。",
                     },
                   ],
                 },
@@ -255,7 +255,7 @@ test("nested message envelope preserves user and assistant roles", async () => {
   assert(detail);
   assert.equal(detail.history.length, 2);
   assert.equal(detail.history[0].role, "user");
-  assert.match(detail.history[0].content, /立即停止你当前的所有活动/);
+  assert.match(detail.history[0].content, /立即停止你目前的所有活動/);
   assert.equal(detail.history[1].role, "assistant");
   assert.match(detail.history[1].content, /REPLY_SKIP/);
 });

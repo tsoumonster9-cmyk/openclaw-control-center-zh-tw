@@ -63,7 +63,7 @@ test("doc hub ingests structured chat outputs into runtime index", async () => {
               role: "assistant",
               timestamp: "2026-03-05T18:01:00.000Z",
               content:
-                "# 今日执行计划\n\n1. 核对 cron 任务与负责人\n2. 更新预算看板\n3. 输出复盘摘要\n\n- 风险：订阅窗口超限\n- 对策：先处理高价值任务\n\n## 下一步\n- 先修复心跳接入，再补文档入库。",
+                "# 今日執行计划\n\n1. 核對 cron 任務與负责人\n2. 更新预算看板\n3. 输出复盘摘要\n\n- 风险：訂閱窗口超限\n- 對策：先處理高價值任務\n\n## 下一步\n- 先修复心跳接入，再补文檔入库。",
             },
           ],
         },
@@ -98,10 +98,10 @@ test("doc hub ingests structured chat outputs into runtime index", async () => {
   assert(historyCalls >= 0);
   assert.equal(result.items.length, 1);
   assert.equal(result.items[0].sourceSessionKey, "sess-alpha");
-  assert.match(result.items[0].title, /今日执行计划/);
-  assert.match(result.items[0].category, /(计划路线|会话文档|总结复盘)/);
+  assert.match(result.items[0].title, /今日執行计划/);
+  assert.match(result.items[0].category, /(计划路線|會話文檔|總结复盘)/);
 
   const persistedRaw = await readFile(indexPath, "utf8");
   assert(persistedRaw.includes("sess-alpha"));
-  assert(persistedRaw.includes("今日执行计划"));
+  assert(persistedRaw.includes("今日執行计划"));
 });
