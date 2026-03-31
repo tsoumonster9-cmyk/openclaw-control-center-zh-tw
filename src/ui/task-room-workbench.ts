@@ -35,30 +35,30 @@ export function renderTaskRoomWorkbench(input: RenderTaskRoomWorkbenchInput): st
       taskId: item.room.taskId,
     })),
     labels: {
-      emptyRooms: t("No task rooms yet.", "还没有任务房间。"),
-      noMessages: t("No room messages yet.", "当前还没有房间消息。"),
-      send: t("Send", "发送"),
-      assign: t("Assign executor", "指定执行者"),
-      approve: t("Approve", "通过"),
+      emptyRooms: t("No task rooms yet.", "還沒有任務房間。"),
+      noMessages: t("No room messages yet.", "當前還沒有房間消息。"),
+      send: t("Send", "發送"),
+      assign: t("Assign executor", "指定執行者"),
+      approve: t("Approve", "通過"),
       reject: t("Request changes", "打回修改"),
-      loading: t("Loading room…", "正在加载房间…"),
-      stage: t("Stage", "阶段"),
-      owner: t("Owner", "当前负责"),
-      executor: t("Executor", "执行者"),
-      task: t("Task", "任务"),
+      loading: t("Loading room…", "正在加載房間…"),
+      stage: t("Stage", "階段"),
+      owner: t("Owner", "當前負責"),
+      executor: t("Executor", "執行者"),
+      task: t("Task", "任務"),
       summary: t("Summary", "摘要"),
-      participants: t("Participants", "参与者"),
-      openQuestions: t("Open questions", "未决问题"),
-      roomThread: t("Room timeline", "房间时间线"),
-      runtimeEvidence: t("Runtime evidence is merged into this timeline when session links exist.", "只要房间里挂了会话，运行证据会自动并到这条时间线上。"),
-      needToken: t("This action requires LOCAL_API_TOKEN.", "这个动作需要 LOCAL_API_TOKEN。"),
-      tokenPrompt: t("Enter LOCAL_API_TOKEN to continue.", "请输入 LOCAL_API_TOKEN 以继续。"),
-      tokenRetryPrompt: t("The local token was rejected. Enter LOCAL_API_TOKEN again to retry.", "本地令牌验证失败，请重新输入 LOCAL_API_TOKEN 以重试。"),
-      assignNote: t("Optional handoff note", "可选交接备注"),
-      rejectNote: t("Why should it change?", "为什么要打回？"),
-      approveNote: t("Optional review note", "可选审核备注"),
-      composerLabel: t("Post as operator", "以操作员身份发言"),
-      inputPlaceholder: t("Describe the task, ask for a plan, or post execution feedback…", "描述任务、请求方案，或者补充执行反馈…"),
+      participants: t("Participants", "參與者"),
+      openQuestions: t("Open questions", "未決問題"),
+      roomThread: t("Room timeline", "房間時間線"),
+      runtimeEvidence: t("Runtime evidence is merged into this timeline when session links exist.", "只要房間裡掛了會話，運行證據會自動併到這條時間線上。"),
+      needToken: t("This action requires LOCAL_API_TOKEN.", "這個動作需要 LOCAL_API_TOKEN。"),
+      tokenPrompt: t("Enter LOCAL_API_TOKEN to continue.", "請輸入 LOCAL_API_TOKEN 以繼續。"),
+      tokenRetryPrompt: t("The local token was rejected. Enter LOCAL_API_TOKEN again to retry.", "本地令牌驗證失敗，請重新輸入 LOCAL_API_TOKEN 以重試。"),
+      assignNote: t("Optional handoff note", "可選交接備註"),
+      rejectNote: t("Why should it change?", "為什麼要打回？"),
+      approveNote: t("Optional review note", "可選審核備註"),
+      composerLabel: t("Post as operator", "以操作員身份發言"),
+      inputPlaceholder: t("Describe the task, ask for a plan, or post execution feedback…", "描述任務、請求方案，或者補充執行反饋…"),
     },
     language: input.language,
   };
@@ -99,31 +99,31 @@ export function renderTaskRoomWorkbench(input: RenderTaskRoomWorkbenchInput): st
       </style>
       <div class="overview-command-head">
         <div>
-          <h2>${escapeHtml(t("Task room workbench", "任务房间工作台"))}</h2>
-          <div class="meta">${escapeHtml(t("Run the MVP collaboration loop here: operator request, structured discussion, assignment, execution, and review.", "在这里跑通 MVP 协作闭环：操作员提需求、结构化讨论、指定执行、执行和审核。"))}</div>
+          <h2>${escapeHtml(t("Task room workbench", "任務房間工作臺"))}</h2>
+          <div class="meta">${escapeHtml(t("Run the MVP collaboration loop here: operator request, structured discussion, assignment, execution, and review.", "在這裡跑通 MVP 協作閉環：操作員提需求、結構化討論、指定執行、執行和審核。"))}</div>
         </div>
-        <div class="task-room-stage-chip">${escapeHtml(selectedRoom ? stageLabel(selectedRoom.stage, input.language) : t("No room", "暂无房间"))}</div>
+        <div class="task-room-stage-chip">${escapeHtml(selectedRoom ? stageLabel(selectedRoom.stage, input.language) : t("No room", "暫無房間"))}</div>
       </div>
       <div class="task-room-layout">
         <aside class="task-room-pane task-room-sidebar">
-          <div class="meta">${escapeHtml(t("One task per room. Pick a room to inspect the full timeline.", "一个任务一个房间。点左边房间，就能看完整时间线。"))}</div>
+          <div class="meta">${escapeHtml(t("One task per room. Pick a room to inspect the full timeline.", "一個任務一個房間。點左邊房間，就能看完整時間線。"))}</div>
           <div class="task-room-list" data-task-room-list>${renderRoomList(input.rooms, selectedRoom?.roomId, input.language)}</div>
         </aside>
         <section class="task-room-pane">
           <div class="overview-command-head">
             <div>
-              <h3 style="margin:0;">${escapeHtml(t("Room timeline", "房间时间线"))}</h3>
-              <div class="meta">${escapeHtml(t("Runtime evidence is merged into this timeline when session links exist.", "只要房间里挂了会话，运行证据会自动并到这条时间线上。"))}</div>
+              <h3 style="margin:0;">${escapeHtml(t("Room timeline", "房間時間線"))}</h3>
+              <div class="meta">${escapeHtml(t("Runtime evidence is merged into this timeline when session links exist.", "只要房間裡掛了會話，運行證據會自動併到這條時間線上。"))}</div>
             </div>
           </div>
           <div class="task-room-thread" data-task-room-thread>${renderMessageThread(selectedMessages, input.language)}</div>
           <form class="task-room-compose" data-task-room-compose>
-            <label for="task-room-input">${escapeHtml(t("Post as operator", "以操作员身份发言"))}</label>
-            <textarea id="task-room-input" name="content" placeholder="${escapeHtml(t("Describe the task, ask for a plan, or post execution feedback…", "描述任务、请求方案，或者补充执行反馈…"))}" ${selectedRoom ? "" : "disabled"}></textarea>
+            <label for="task-room-input">${escapeHtml(t("Post as operator", "以操作員身份發言"))}</label>
+            <textarea id="task-room-input" name="content" placeholder="${escapeHtml(t("Describe the task, ask for a plan, or post execution feedback…", "描述任務、請求方案，或者補充執行反饋…"))}" ${selectedRoom ? "" : "disabled"}></textarea>
             <div class="task-room-compose-actions">
-              <button type="submit" ${selectedRoom ? "" : "disabled"}>${escapeHtml(t("Send", "发送"))}</button>
-              <button type="button" class="task-room-secondary" data-task-room-assign ${selectedRoom ? "" : "disabled"}>${escapeHtml(t("Assign executor", "指定执行者"))}</button>
-              <button type="button" class="task-room-secondary" data-task-room-approve ${selectedRoom ? "" : "disabled"}>${escapeHtml(t("Approve", "通过"))}</button>
+              <button type="submit" ${selectedRoom ? "" : "disabled"}>${escapeHtml(t("Send", "發送"))}</button>
+              <button type="button" class="task-room-secondary" data-task-room-assign ${selectedRoom ? "" : "disabled"}>${escapeHtml(t("Assign executor", "指定執行者"))}</button>
+              <button type="button" class="task-room-secondary" data-task-room-approve ${selectedRoom ? "" : "disabled"}>${escapeHtml(t("Approve", "通過"))}</button>
               <button type="button" class="task-room-secondary" data-task-room-reject ${selectedRoom ? "" : "disabled"}>${escapeHtml(t("Request changes", "打回修改"))}</button>
             </div>
             <div class="task-room-flash" data-task-room-flash></div>
@@ -138,23 +138,23 @@ export function renderTaskRoomWorkbench(input: RenderTaskRoomWorkbenchInput): st
 
 export function renderTaskRoomClientScript(language: UiLanguage): string {
   const labels = {
-    loading: pickUiText(language, "Loading room…", "正在加载房间…"),
-    emptyRooms: pickUiText(language, "No task rooms yet.", "还没有任务房间。"),
-    noMessages: pickUiText(language, "No room messages yet.", "当前还没有房间消息。"),
-    error: pickUiText(language, "Room action failed.", "房间操作失败。"),
-    assignNote: pickUiText(language, "Optional handoff note", "可选交接备注"),
-    rejectNote: pickUiText(language, "Why should it change?", "为什么要打回？"),
-    approveNote: pickUiText(language, "Optional review note", "可选审核备注"),
-    needToken: pickUiText(language, "This action requires LOCAL_API_TOKEN.", "这个动作需要 LOCAL_API_TOKEN。"),
-    tokenPrompt: pickUiText(language, "Enter LOCAL_API_TOKEN to continue.", "请输入 LOCAL_API_TOKEN 以继续。"),
-    tokenRetryPrompt: pickUiText(language, "The local token was rejected. Enter LOCAL_API_TOKEN again to retry.", "本地令牌验证失败，请重新输入 LOCAL_API_TOKEN 以重试。"),
-    stage: pickUiText(language, "Stage", "阶段"),
-    owner: pickUiText(language, "Owner", "当前负责"),
-    executor: pickUiText(language, "Executor", "执行者"),
-    task: pickUiText(language, "Task", "任务"),
-    summary: pickUiText(language, "Summary", "摘要"),
-    participants: pickUiText(language, "Participants", "参与者"),
-    openQuestions: pickUiText(language, "Open questions", "未决问题"),
+    loading: pickUiText(language, "正在加載房間…", "Loading room…"),
+    emptyRooms: pickUiText(language, "還沒有任務房間。", "No task rooms yet."),
+    noMessages: pickUiText(language, "當前還沒有房間消息。", "No room messages yet."),
+    error: pickUiText(language, "房間操作失敗。", "Room action failed."),
+    assignNote: pickUiText(language, "可選交接備註", "Optional handoff note"),
+    rejectNote: pickUiText(language, "為什麼要打回？", "Why should it change?"),
+    approveNote: pickUiText(language, "可選審核備註", "Optional review note"),
+    needToken: pickUiText(language, "這個動作需要 LOCAL_API_TOKEN。", "This action requires LOCAL_API_TOKEN."),
+    tokenPrompt: pickUiText(language, "請輸入 LOCAL_API_TOKEN 以繼續。", "Enter LOCAL_API_TOKEN to continue."),
+    tokenRetryPrompt: pickUiText(language, "本地令牌驗證失敗，請重新輸入 LOCAL_API_TOKEN 以重試。", "The local token was rejected. Enter LOCAL_API_TOKEN again to retry."),
+    stage: pickUiText(language, "階段", "Stage"),
+    owner: pickUiText(language, "當前負責", "Owner"),
+    executor: pickUiText(language, "執行者", "Executor"),
+    task: pickUiText(language, "任務", "Task"),
+    summary: pickUiText(language, "摘要", "Summary"),
+    participants: pickUiText(language, "參與者", "Participants"),
+    openQuestions: pickUiText(language, "未決問題", "Open questions"),
   };
 
   return `<script>
@@ -192,15 +192,15 @@ export function renderTaskRoomClientScript(language: UiLanguage): string {
 
   const esc = (value) => String(value || '').replace(/[&<>"']/g, (ch) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;', "'": '&#39;' }[ch]));
   const stageLabel = (stage) => ({
-    intake: ${JSON.stringify(pickUiText(language, "Intake", "收件"))},
-    discussion: ${JSON.stringify(pickUiText(language, "Discussion", "讨论中"))},
-    assigned: ${JSON.stringify(pickUiText(language, "Assigned", "已指派"))},
-    executing: ${JSON.stringify(pickUiText(language, "Executing", "执行中"))},
-    review: ${JSON.stringify(pickUiText(language, "Review", "审核中"))},
-    completed: ${JSON.stringify(pickUiText(language, "Completed", "已完成"))},
+    intake: ${JSON.stringify(pickUiText(language, "收件", "Intake"))},
+    discussion: ${JSON.stringify(pickUiText(language, "討論中", "Discussion"))},
+    assigned: ${JSON.stringify(pickUiText(language, "已指派", "Assigned"))},
+    executing: ${JSON.stringify(pickUiText(language, "執行中", "Executing"))},
+    review: ${JSON.stringify(pickUiText(language, "審核中", "Review"))},
+    completed: ${JSON.stringify(pickUiText(language, "已完成", "Completed"))},
   }[stage] || stage || '');
   const roleLabel = (role) => ({
-    human: ${JSON.stringify(pickUiText(language, "Operator", "操作员"))},
+    human: ${JSON.stringify(pickUiText(language, "操作員", "Operator"))},
     planner: 'Planner',
     coder: 'Coder',
     reviewer: 'Reviewer',
@@ -280,7 +280,7 @@ export function renderTaskRoomClientScript(language: UiLanguage): string {
       if (payload && payload.executor) payloadRows.push('<div><strong>Executor:</strong> ' + esc(roleLabel(payload.executor)) + '</div>');
       if (payload && payload.doneWhen) payloadRows.push('<div><strong>Done when:</strong> ' + esc(payload.doneWhen) + '</div>');
       if (payload && payload.reviewOutcome) payloadRows.push('<div><strong>Review:</strong> ' + esc(payload.reviewOutcome) + '</div>');
-      if (message.isDraft) payloadRows.push('<div><strong>${escapeHtml(pickUiText(language, "Stream", "流式"))}:</strong> ${escapeHtml(pickUiText(language, "in progress", "进行中"))}</div>');
+      if (message.isDraft) payloadRows.push('<div><strong>${escapeHtml(pickUiText(language, "流式", "Stream"))}:</strong> ${escapeHtml(pickUiText(language, "進行中", "in progress"))}</div>');
       return '<article class="task-room-message" data-kind="' + esc(message.kind || 'chat') + '">' +
         '<div class="task-room-message-head"><strong>' + esc(message.authorLabel || roleLabel(message.authorRole)) + ' · ' + esc(roleLabel(message.authorRole)) + '</strong>' +
         '<span class="meta">' + esc(message.createdAt || '') + '</span></div>' +
@@ -677,7 +677,7 @@ function renderRoomList(
   language: UiLanguage,
 ): string {
   if (rooms.length === 0) {
-    return `<div class="task-room-empty">${escapeHtml(pickUiText(language, "No task rooms yet.", "还没有任务房间。"))}</div>`;
+    return `<div class="task-room-empty">${escapeHtml(pickUiText(language, "還沒有任務房間。", "No task rooms yet."))}</div>`;
   }
 
   return rooms
@@ -694,7 +694,7 @@ function renderRoomList(
 
 function renderMessageThread(messages: ChatMessage[], language: UiLanguage): string {
   if (messages.length === 0) {
-    return `<div class="task-room-empty">${escapeHtml(pickUiText(language, "No room messages yet.", "当前还没有房间消息。"))}</div>`;
+    return `<div class="task-room-empty">${escapeHtml(pickUiText(language, "當前還沒有房間消息。", "No room messages yet."))}</div>`;
   }
 
   return messages
@@ -728,31 +728,31 @@ function renderRoomDetail(
   language: UiLanguage,
 ): string {
   if (!room) {
-    return `<div class="task-room-empty">${escapeHtml(pickUiText(language, "Pick a room to inspect the task timeline.", "点一个房间，就能查看任务时间线。"))}</div>`;
+    return `<div class="task-room-empty">${escapeHtml(pickUiText(language, "點一個房間，就能查看任務時間線。", "Pick a room to inspect the task timeline."))}</div>`;
   }
 
   const questions = summary?.openQuestions ?? [];
   return `
     <div class="task-room-stat-grid">
-      <div class="task-room-stat"><div class="meta">${escapeHtml(pickUiText(language, "Stage", "阶段"))}</div><strong>${escapeHtml(stageLabel(room.stage, language))}</strong></div>
-      <div class="task-room-stat"><div class="meta">${escapeHtml(pickUiText(language, "Owner", "当前负责"))}</div><strong>${escapeHtml(roleLabel(room.ownerRole, language))}</strong></div>
-      <div class="task-room-stat"><div class="meta">${escapeHtml(pickUiText(language, "Executor", "执行者"))}</div><strong>${escapeHtml(roleLabel(room.assignedExecutor, language))}</strong></div>
+      <div class="task-room-stat"><div class="meta">${escapeHtml(pickUiText(language, "階段", "Stage"))}</div><strong>${escapeHtml(stageLabel(room.stage, language))}</strong></div>
+      <div class="task-room-stat"><div class="meta">${escapeHtml(pickUiText(language, "當前負責", "Owner"))}</div><strong>${escapeHtml(roleLabel(room.ownerRole, language))}</strong></div>
+      <div class="task-room-stat"><div class="meta">${escapeHtml(pickUiText(language, "執行者", "Executor"))}</div><strong>${escapeHtml(roleLabel(room.assignedExecutor, language))}</strong></div>
     </div>
-    <div class="meta">${escapeHtml(pickUiText(language, "Task", "任务"))}</div>
+    <div class="meta">${escapeHtml(pickUiText(language, "任務", "Task"))}</div>
     <div style="margin:4px 0 12px;">
       <strong>${escapeHtml(task?.title ?? room.title)}</strong>
       <div class="meta">${escapeHtml(task?.taskId ?? room.taskId)}</div>
     </div>
-    <div class="meta">${escapeHtml(pickUiText(language, "Summary", "摘要"))}</div>
+    <div class="meta">${escapeHtml(pickUiText(language, "摘要", "Summary"))}</div>
     <div style="margin:4px 0 12px;">
       <strong>${escapeHtml(summary?.headline ?? room.decision ?? room.proposal ?? room.title)}</strong>
       <div class="meta">${escapeHtml(summary?.nextAction ?? "-")}</div>
     </div>
-    <div class="meta">${escapeHtml(pickUiText(language, "Participants", "参与者"))}</div>
+    <div class="meta">${escapeHtml(pickUiText(language, "參與者", "Participants"))}</div>
     <ul class="task-room-detail-list">${room.participants
       .map((participant) => `<li>${escapeHtml(participant.label)} · ${escapeHtml(roleLabel(participant.role, language))}</li>`)
       .join("")}</ul>
-    <div class="meta" style="margin-top:12px;">${escapeHtml(pickUiText(language, "Open questions", "未决问题"))}</div>
+    <div class="meta" style="margin-top:12px;">${escapeHtml(pickUiText(language, "未決問題", "Open questions"))}</div>
     ${
       questions.length > 0
         ? `<ul class="task-room-question-list">${questions.map((question) => `<li>${escapeHtml(question)}</li>`).join("")}</ul>`
@@ -763,12 +763,12 @@ function renderRoomDetail(
 
 function stageLabel(stage: ChatRoom["stage"], language: UiLanguage): string {
   const labels: Record<ChatRoom["stage"], string> = {
-    intake: pickUiText(language, "Intake", "收件"),
-    discussion: pickUiText(language, "Discussion", "讨论中"),
-    assigned: pickUiText(language, "Assigned", "已指派"),
-    executing: pickUiText(language, "Executing", "执行中"),
-    review: pickUiText(language, "Review", "审核中"),
-    completed: pickUiText(language, "Completed", "已完成"),
+    intake: pickUiText(language, "收件", "Intake"),
+    discussion: pickUiText(language, "討論中", "Discussion"),
+    assigned: pickUiText(language, "已指派", "Assigned"),
+    executing: pickUiText(language, "執行中", "Executing"),
+    review: pickUiText(language, "審核中", "Review"),
+    completed: pickUiText(language, "已完成", "Completed"),
   };
   return labels[stage] ?? stage;
 }
@@ -776,7 +776,7 @@ function stageLabel(stage: ChatRoom["stage"], language: UiLanguage): string {
 function roleLabel(role: RoomParticipantRole | undefined, language: UiLanguage): string {
   if (!role) return "-";
   const labels: Record<RoomParticipantRole, string> = {
-    human: pickUiText(language, "Operator", "操作员"),
+    human: pickUiText(language, "操作員", "Operator"),
     planner: "Planner",
     coder: "Coder",
     reviewer: "Reviewer",

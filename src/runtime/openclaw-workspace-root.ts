@@ -108,7 +108,7 @@ function findConfiguredAgentWorkspace(
 function normalizeWorkspaceOverride(value: string | undefined): string | undefined {
   const trimmed = value?.trim();
   if (!trimmed) return undefined;
-  if (trimmed === "未标注" || trimmed === "unlisted") return undefined;
+  if (trimmed === "未標註" || trimmed === "unlisted") return undefined;
   return trimmed;
 }
 

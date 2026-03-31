@@ -50,7 +50,7 @@ export async function loadAvatarPreferences(): Promise<AvatarPreferencesLoadResu
     const fallback = defaultAvatarPreferences();
     const reason = error instanceof Error ? error.message : "unable to read preference file";
     issues = [`avatar preferences fallback applied: ${reason}`];
-    // 只读模式：不自动创建文件，只返回默认配置
+    // 只讀模式：不自動創建文件，只返回默認配置
     return {
       path: AVATAR_PREFERENCES_PATH,
       preferences: fallback,
@@ -59,7 +59,7 @@ export async function loadAvatarPreferences(): Promise<AvatarPreferencesLoadResu
   }
 
   const normalized = normalizeAvatarPreferences(parsed);
-  // 只读模式：不自动修复写入文件，只返回问题和规范化后的配置
+  // 只讀模式：不自動修復寫入文件，只返回問題和規範化後的配置
 
   return {
     path: AVATAR_PREFERENCES_PATH,

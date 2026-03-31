@@ -1272,7 +1272,7 @@ function buildSessionTypeBreakdownFromSessionContexts(
   const uniqueSessions = dedupeSessionContexts(contexts);
   if (uniqueSessions.length === 0) return [];
 
-  const order = ["Cron", "Discord", "Telegram", "Main/内部会话"] as const;
+  const order = ["Cron", "Discord", "Telegram", "Main/內部會話"] as const;
   const buckets = new Map<string, UsageBreakdownRow>(
     order.map((label) => [
       label,
@@ -1307,7 +1307,7 @@ function buildSessionTypeBreakdownFromRuntimeEvents(
   sourceStatus: ConnectionStatus,
 ): UsageBreakdownRow[] {
   if (sourceStatus === "not_connected" || events.length === 0) return [];
-  const order = ["Cron", "Discord", "Telegram", "Main/内部会话"] as const;
+  const order = ["Cron", "Discord", "Telegram", "Main/內部會話"] as const;
   const buckets = new Map<string, UsageBreakdownRow>(
     order.map((label) => [
       label,
@@ -1357,8 +1357,8 @@ function buildCronJobBreakdownFromSessionContexts(
     if (classifySessionTypeLabel(session) !== "Cron") continue;
     const jobId = parseCronJobIdFromSessionKey(session.sessionKey);
     const key = jobId ?? "unknown";
-    const jobName = jobId ? cronJobNameMap.get(jobId) ?? jobId : "未识别 Cron 任务";
-    const label = jobId ? `${jobName} (${jobId})` : "未识别 Cron 任务";
+    const jobName = jobId ? cronJobNameMap.get(jobId) ?? jobId : "未識別 Cron 任務";
+    const label = jobId ? `${jobName} (${jobId})` : "未識別 Cron 任務";
     const current =
       buckets.get(key) ??
       {
@@ -1391,8 +1391,8 @@ function buildCronJobBreakdownFromRuntimeEvents(
     if (classifySessionTypeFromSessionKey(event.sessionKey) !== "Cron") continue;
     const jobId = parseCronJobIdFromSessionKey(event.sessionKey ?? "");
     const key = jobId ?? "unknown";
-    const jobName = jobId ? cronJobNameMap.get(jobId) ?? jobId : "未识别 Cron 任务";
-    const label = jobId ? `${jobName} (${jobId})` : "未识别 Cron 任务";
+    const jobName = jobId ? cronJobNameMap.get(jobId) ?? jobId : "未識別 Cron 任務";
+    const label = jobId ? `${jobName} (${jobId})` : "未識別 Cron 任務";
     const bucket =
       buckets.get(key) ??
       {
@@ -1505,7 +1505,7 @@ function dedupeSessionContexts(contexts: RuntimeSessionContext[]): RuntimeSessio
   return [...byIdentity.values()];
 }
 
-function classifySessionTypeLabel(context: RuntimeSessionContext): "Cron" | "Discord" | "Telegram" | "Main/内部会话" {
+function classifySessionTypeLabel(context: RuntimeSessionContext): "Cron" | "Discord" | "Telegram" | "Main/內部會話" {
   const key = context.sessionKey.trim().toLowerCase();
   const channel = context.channel?.trim().toLowerCase() ?? "";
   const surface = context.surface?.trim().toLowerCase() ?? "";
@@ -1529,16 +1529,16 @@ function classifySessionTypeLabel(context: RuntimeSessionContext): "Cron" | "Dis
   ) {
     return "Telegram";
   }
-  return "Main/内部会话";
+  return "Main/內部會話";
 }
 
-function classifySessionTypeFromSessionKey(sessionKey: string | undefined): "Cron" | "Discord" | "Telegram" | "Main/内部会话" {
+function classifySessionTypeFromSessionKey(sessionKey: string | undefined): "Cron" | "Discord" | "Telegram" | "Main/內部會話" {
   const key = sessionKey?.trim().toLowerCase() ?? "";
-  if (!key) return "Main/内部会话";
+  if (!key) return "Main/內部會話";
   if (key.includes(":cron:") || key.startsWith("cron:")) return "Cron";
   if (key.includes(":discord:") || key.startsWith("discord:")) return "Discord";
   if (key.includes(":telegram:") || key.startsWith("telegram:")) return "Telegram";
-  return "Main/内部会话";
+  return "Main/內部會話";
 }
 
 function parseCronJobIdFromSessionKey(sessionKey: string): string | undefined {
@@ -1663,7 +1663,7 @@ function buildTaskBreakdownFromRuntime(
       {
         row: {
           key: unmappedKey,
-          label: "未映射任务（需绑定 sessionKeys 或负责人）",
+          label: "未映射任務（需綁定 sessionKeys 或負責人）",
           tokens: 0,
           estimatedCost: 0,
           requests: 0,
@@ -2129,7 +2129,7 @@ async function loadCodexRateLimitUsage(connectHint: string): Promise<UsageSubscr
 
   return {
     status: "connected",
-    planLabel: `Codex 实时额度（${primaryWindowLabel || "主窗口"}）`,
+    planLabel: `Codex 實時額度（${primaryWindowLabel || "主窗口"}）`,
     consumed,
     remaining,
     limit: 100,
@@ -2139,9 +2139,9 @@ async function loadCodexRateLimitUsage(connectHint: string): Promise<UsageSubscr
     cycleEnd,
     sourcePath: `${latest.sourcePath} (Codex token_count rate_limits)`,
     detail:
-      `来自 Codex CLI 实时额度信号（limit=${latest.limitId ?? "unknown"}，plan=${planType}，主窗口 ${primaryWindowLabel || "unknown"}）。` +
-      ` 当前已用 ${consumed.toFixed(1)}%，剩余 ${remaining.toFixed(1)}%。` +
-      `${cycleEnd ? ` 主窗口重置时间 ${cycleEnd}。` : ""}` +
+      `來自 Codex CLI 實時額度信號（limit=${latest.limitId ?? "unknown"}，plan=${planType}，主窗口 ${primaryWindowLabel || "unknown"}）。` +
+      ` 當前已用 ${consumed.toFixed(1)}%，剩餘 ${remaining.toFixed(1)}%。` +
+      `${cycleEnd ? ` 主窗口重置時間 ${cycleEnd}。` : ""}` +
       `${secondaryUsageLabel}`,
     primaryWindowLabel: primaryWindowLabel || "主窗口",
     primaryUsedPercent: consumed,
@@ -2293,7 +2293,7 @@ function usageSubscriptionFromCodexWhamSnapshot(
 
   return {
     status: "connected",
-    planLabel: `Codex 实时额度（${primaryWindowLabel || "主窗口"}）`,
+    planLabel: `Codex 實時額度（${primaryWindowLabel || "主窗口"}）`,
     consumed,
     remaining,
     limit: 100,
@@ -2303,9 +2303,9 @@ function usageSubscriptionFromCodexWhamSnapshot(
     cycleEnd,
     sourcePath: snapshot.sourcePath,
     detail:
-      `来自 Codex App 实时额度接口（plan=${planType}，主窗口 ${primaryWindowLabel || "unknown"}）。` +
-      ` 当前已用 ${consumed.toFixed(1)}%，剩余 ${remaining.toFixed(1)}%。` +
-      `${cycleEnd ? ` 主窗口重置时间 ${cycleEnd}。` : ""}` +
+      `來自 Codex App 實時額度接口（plan=${planType}，主窗口 ${primaryWindowLabel || "unknown"}）。` +
+      ` 當前已用 ${consumed.toFixed(1)}%，剩餘 ${remaining.toFixed(1)}%。` +
+      `${cycleEnd ? ` 主窗口重置時間 ${cycleEnd}。` : ""}` +
       `${secondaryUsageLabel}`,
     primaryWindowLabel: primaryWindowLabel || "主窗口",
     primaryUsedPercent: consumed,
@@ -2352,7 +2352,7 @@ export function parseCodexRateLimitFromSessionLogForSmoke(
   const remaining = Math.max(0, 100 - consumed);
   return {
     status: "connected",
-    planLabel: `Codex 实时额度（${formatWindowMinutesLabel(snapshot.primaryWindowMinutes) || "主窗口"}）`,
+    planLabel: `Codex 實時額度（${formatWindowMinutesLabel(snapshot.primaryWindowMinutes) || "主窗口"}）`,
     consumed,
     remaining,
     limit: 100,

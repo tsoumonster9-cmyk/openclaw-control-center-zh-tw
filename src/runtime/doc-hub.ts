@@ -75,7 +75,7 @@ export async function buildStructuredDocHubFromSessions(
     const result: StructuredDocHubSnapshot = {
       generatedAt: existing.generatedAt ?? now,
       sourcePath: indexPath,
-      detail: existing.items.length > 0 ? `已读取历史入库 ${existing.items.length} 条。` : "尚无聊天结构化入库记录。",
+      detail: existing.items.length > 0 ? `已讀取歷史入庫 ${existing.items.length} 條。` : "尚無聊天結構化入庫記錄。",
       items: existing.items,
     };
     cachedSnapshot = result;
@@ -128,7 +128,7 @@ export async function buildStructuredDocHubFromSessions(
   const snapshot: StructuredDocHubSnapshot = {
     generatedAt: now,
     sourcePath: indexPath,
-    detail: `本轮扫描 ${candidates.length} 个会话，新增/刷新 ${extracted.length} 条，当前总计 ${merged.length} 条。`,
+    detail: `本輪掃描 ${candidates.length} 個會話，新增/刷新 ${extracted.length} 條，當前總計 ${merged.length} 條。`,
     items: merged,
   };
   cachedSnapshot = snapshot;
@@ -184,7 +184,7 @@ function isDocumentLikeMessage(item: SessionHistoryMessage): boolean {
   if (/\n\d+\.\s+/.test(content) && /\n[-*]\s+/.test(content)) return true;
   if (/\n[-*]\s+/.test(content) && content.length >= 320) return true;
   if (/\b(prd|runbook|architecture|roadmap|spec|design doc|postmortem|brief)\b/i.test(content)) return true;
-  if (/(计划|方案|总结|日报|周报|复盘|提案|执行步骤|行动项|架构|需求)/.test(content)) return true;
+  if (/(計劃|方案|總結|日報|週報|覆盤|提案|執行步驟|行動項|架構|需求)/.test(content)) return true;
   return false;
 }
 
@@ -206,12 +206,12 @@ function inferDocTitle(content: string, fallback: string): string {
 
 function classifyDocCategory(title: string, content: string): string {
   const raw = `${title}\n${content}`.toLowerCase();
-  if (/(日报|周报|总结|复盘|weekly|daily|retrospective)/.test(raw)) return "总结复盘";
-  if (/(计划|路线图|roadmap|milestone|next step)/.test(raw)) return "计划路线";
-  if (/(spec|prd|需求|设计|架构|architecture|api)/.test(raw)) return "规格设计";
-  if (/(runbook|sop|流程|操作手册|故障)/.test(raw)) return "操作手册";
-  if (/(newsletter|草稿|draft|公告|文案)/.test(raw)) return "内容草稿";
-  return "会话文档";
+  if (/(日報|週報|總結|覆盤|weekly|daily|retrospective)/.test(raw)) return "總結覆盤";
+  if (/(計劃|路線圖|roadmap|milestone|next step)/.test(raw)) return "計劃路線";
+  if (/(spec|prd|需求|設計|架構|architecture|api)/.test(raw)) return "規格設計";
+  if (/(runbook|sop|流程|操作手冊|故障)/.test(raw)) return "操作手冊";
+  if (/(newsletter|草稿|draft|公告|文案)/.test(raw)) return "內容草稿";
+  return "會話文檔";
 }
 
 function createDocId(sessionKey: string, timestamp: string, title: string, excerpt: string): string {
